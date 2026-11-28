@@ -98,7 +98,8 @@ func GetSocketsForServiceUnit(ctx context.Context, unit string, opts Options) ([
 
 // GetUnits returns a list of all loaded units and their states.
 func GetUnits(ctx context.Context, opts Options) ([]Unit, error) {
-	args := prepareArgs("list-units", opts, "--all", "--no-legend", "--full", "--no-pager")
+	// Suppress status bullets so every row starts with the unit name.
+	args := prepareArgs("list-units", opts, "--all", "--no-legend", "--full", "--no-pager", "--plain")
 	stdout, stderr, _, err := execute(ctx, args)
 	if err != nil {
 		return []Unit{}, errors.Join(err, filterErr(stderr))
